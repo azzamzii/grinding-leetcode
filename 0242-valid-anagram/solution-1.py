@@ -3,7 +3,7 @@ Time complexity: O(n) with three not nested loops = O(3n) = O(n)
 Space O(1): input is lowercase a-z only, so each dict holds at most 26 keys
 regardless of n. (O(k) for k unique chars if input were Unicode.)
 
-To adress edge cases:
+To adress edge case:
 - Both empty ("" and "") -> lengths equal, dicts empty, loop never runs,
   falls through to return True (correct: two empty strings are anagrams).
 '''
@@ -37,10 +37,7 @@ class Solution:
         # For each dict_t, check each key in dict_t whether it is exist or not in dict_s, if it exist, check the frequency, if it match, continue, if it is not, return False
         iteration = 0
         for x in dict_t:
-            if x in dict_s and dict_t[x] == dict_s[x]:
-                if iteration == len(dict_t)-1:
-                    return True
-                else:
-                    iteration+=1
-                    continue
-            return False
+            # if wrong, return false
+            if x not in dict_s or dict_t[x] != dict_s[x]:
+                return False
+        return True
